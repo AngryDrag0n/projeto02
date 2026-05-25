@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Monitoramento Climático</title>
+    <link rel="stylesheet" href="../style/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1 class="logo"><a href="index.html">☘️ EcoTrack</a></h1>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Painel de Alertas</a></li>
+                    <li><a href="dicas.html">Dicas</a></li>
+                </ul>
+            </nav>
+
+            <div class="controls">
+                <input type="text" id="search-bar" placeholder="Buscar cidade...">
+                <button id="theme-toggle">🌓 Tema</button>
+                <a href="user.html">
+                    <img src="../media/person.svg" alt="usuario" class="nav-icon">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="overview">
+            <h2>Painel de Alertas Estáticos</h2>
+            <p>Monitore os índices climáticos locais através da nossa base de dados integrada.</p>
+        </section>
+
+        <section id="grid-clima" class="grid-clima">
+            </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EcoTrack - Projeto de Página Estática Interativa</p>
+    </footer>
+
+    <script src="../script/script.js"></script>
+</body>
+</html>
