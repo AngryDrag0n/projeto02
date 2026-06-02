@@ -126,12 +126,14 @@ main.container, main.user-container {
     height: 32px;
     object-fit: contain;
     display: block;
-    transition: transform 0.2s;
+    transition: transform 0.2s, filter 0.2s;
+    filter: none; /* padrão: sem filtro */
 }
 
 .nav-icon:hover {
     transform: scale(1.08);
 }
+
 
 /* ==========================================================================
    3. PAINEL PRINCIPAL (GRID ESTÁTICO E RESPONSIVO)

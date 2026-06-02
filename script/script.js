@@ -5,8 +5,7 @@ const dadosClimaticos = [
     { cidade: "Rio de Janeiro", temp: "34°C", umidade: "40%", status: "Alerta: Calor Extremo", alerta: "perigo" },
     { cidade: "São Paulo", temp: "21°C", umidade: "70%", status: "Estável", alerta: "normal" },
     { cidade: "Salvador", temp: "29°C", umidade: "78%", status: "Estável", alerta: "normal" },
-    { cidade: "Manaus", temp: "31°C", umidade: "90%", status: "Alerta: Temporal iminente", alerta: "perigo" },
-    { cidade: "Serra Leoa", temp: "34°C", umidade: "10%", status: "Alerta: Tudo fudido", alerta: "perigo" }
+    { cidade: "Manaus", temp: "31°C", umidade: "90%", status: "Alerta: Temporal iminente", alerta: "perigo" }
 ];
 
 
@@ -14,11 +13,12 @@ const gridClima = document.getElementById('grid-clima');
 const searchBar = document.getElementById('search-bar');
 const themeToggle = document.getElementById('theme-toggle');
 
-// Função para renderizar os cards na tela
+// Função para renderizar os cards na tela (safe guard)
 function renderizarCards(listaCidades) {
+    if (!gridClima) return;
     gridClima.innerHTML = ""; // Limpa a tela antes de renderizar
     
-    if(listaCidades.length === 0) {
+    if (!listaCidades || listaCidades.length === 0) {
         gridClima.innerHTML = `<p style="grid-column: 1/-1; text-align: center;">Nenhuma cidade encontrada.</p>`;
         return;
     }
@@ -37,23 +37,40 @@ function renderizarCards(listaCidades) {
 }
 
 // Evento de Busca em tempo real (Filtro Dinâmico)
-searchBar.addEventListener('input', (e) => {
-    const termoBusca = e.target.value.toLowerCase();
-    const cidadesFiltradas = dadosClimaticos.filter(item => 
-        item.cidade.toLowerCase().includes(termoBusca)
-    );
-    renderizarCards(cidadesFiltradas);
-});
+if (searchBar) {
+    searchBar.addEventListener('input', (e) => {
+        const termoBusca = e.target.value.toLowerCase();
+        const cidadesFiltradas = dadosClimaticos.filter(item => 
+            item.cidade.toLowerCase().includes(termoBusca)
+        );
+        renderizarCards(cidadesFiltradas);
+    });
+}
 
-// Evento para Mudar o Tema (Light/Dark Mode) via JavaScript
-themeToggle.addEventListener('click', () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-    if (currentTheme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'light');
-    } else {
-        document.documentElement.setAttribute('data-theme', 'dark');
-    }
-});
+//persistência em localStorage
+function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+}
 
-// Inicialização: Renderiza todos os cards ao abrir a página
-renderizarCards(dadosClimaticos);
+(function initializeTheme() {
+    try {
+        const saved = localStorage.getItem('theme');
+        if (saved) {
+            document.documentElement.setAttribute('data-theme', saved);
+        }
+    } catch (e) {}
+})();
+
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = currentTheme === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+    });
+}
+
+//Renderiza todos os cards ao abrir a página (somente se existir o grid)
+if (gridClima) {
+    renderizarCards(dadosClimaticos);
+}
