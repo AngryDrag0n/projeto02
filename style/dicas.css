@@ -15,6 +15,13 @@
     max-width: 700px;
     box-shadow: 0 6px 12px rgba(0,0,0,0.06);
 }
+.dicas-card ul {
+    list-style: none; 
+    margin-left: 0;
+    padding-left: 0;
+    text-align: center; 
+}
+.dicas-card li { margin-bottom: 8px; }
 .back-link{
     display:inline-block;
     margin-top: 10px;
